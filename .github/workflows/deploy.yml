@@ -1,0 +1,37 @@
+# Publishes the site to GitHub Pages. The repo keeps readable source; this job minifies the
+# JavaScript and CSS on the way out (no build step needed to run the site locally).
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Copy and minify
+        run: |
+          mkdir _site
+          cp -r index.html 404.html CNAME favicon.svg .nojekyll main.js styles.css js assets _site/
+          npx --yes esbuild@0.24.0 $(find _site -name '*.js' ! -name '*.min.js') --minify --target=es2019 --outdir=_site --outbase=_site --allow-overwrite --log-level=warning
+          npx --yes esbuild@0.24.0 _site/styles.css --minify --outfile=_site/styles.css --allow-overwrite --log-level=warning
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

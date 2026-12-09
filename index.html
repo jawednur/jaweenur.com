@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jawed Nur: portfolio</title>
+  <meta name="description" content="Portfolio of Jawed Nur, advertising student and Event and Technology Specialist at BU School of Law, set as a project select screen.">
+  <meta name="theme-color" content="#0f1514">
+  <link rel="canonical" href="https://jaweenur.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jaweenur.com/">
+  <meta property="og:title" content="Jawed Nur: portfolio">
+  <meta property="og:description" content="Portfolio of Jawed Nur, advertising student and Event and Technology Specialist at BU School of Law, set as a project select screen.">
+  <meta property="og:image" content="https://jaweenur.com/assets/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wdth,wght@75..100,500..900&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/vendor/three.min.js" defer></script>
+  <script src="js/vendor/GLTFLoader.js" defer></script>
+  <script src="js/vendor/anime.umd.min.js" defer></script>
+  <script src="js/hero-stage.js" defer></script>
+  <script src="js/contact-bot.js" defer></script>
+  <script src="js/scenes/hill.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <noscript><p class="noscript">This portfolio needs JavaScript. You can reach Jawed at <a href="mailto:nurjawed@gmail.com">nurjawed@gmail.com</a>.</p></noscript>
+  <div id="app"></div>
+  <template id="app-view">
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="glyph-make" viewBox="0 0 24 24"><path d="M12 2.5 L18.5 10.5 L12 21.5 L5.5 10.5 Z"></path><path d="M12 12.5 V21.5"></path><circle class="solid" cx="12" cy="10.2" r="1.7"></circle></symbol>
+  <symbol id="glyph-run" viewBox="0 0 24 24"><path d="M3.5 6.5 H20.5 M3.5 12 H20.5 M3.5 17.5 H20.5"></path><rect class="solid" x="6" y="4" width="5" height="5"></rect><rect class="solid" x="13" y="9.5" width="5" height="5"></rect><rect class="solid" x="8.5" y="15" width="5" height="5"></rect></symbol>
+  <symbol id="tool-figma" viewBox="0 0 24 24"><path d="M8 3 V21 M16 3 V21 M3 8 H21 M3 16 H21"></path><rect class="solid" x="10" y="10" width="4" height="4"></rect></symbol>
+  <symbol id="tool-photoshop" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="11" rx="1"></rect><rect x="3" y="8" width="14" height="13" rx="1"></rect><path d="M5.5 18.5 L9 14.5 L11.5 17 L13 15.5 L15 18.5"></path><circle class="solid" cx="12.5" cy="11.5" r="1.2"></circle></symbol>
+  <symbol id="tool-illustrator" viewBox="0 0 24 24"><path d="M5 18 C 7 6, 17 6, 19 18"></path><path d="M12 9.2 L5 6.5 M12 9.2 L19 6.5"></path><rect class="solid" x="3.5" y="16.5" width="3" height="3"></rect><rect class="solid" x="17.5" y="16.5" width="3" height="3"></rect><circle cx="12" cy="9.2" r="1.4"></circle></symbol>
+  <symbol id="tool-indesign" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M7 7 H17 M7 11 H11 M7 14 H11 M7 17 H11"></path><rect class="solid" x="13" y="10" width="4" height="8"></rect></symbol>
+  <symbol id="tool-premiere" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"></rect><path d="M3 8.5 H21 M3 15.5 H21 M7 5 V8.5 M12 5 V8.5 M17 5 V8.5 M7 15.5 V19 M12 15.5 V19 M17 15.5 V19"></path><path class="solid" d="M10.5 10.2 L14 12 L10.5 13.8 Z"></path></symbol>
+  <symbol id="tool-blackboard" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="12" rx="1"></rect><path d="M8 15.5 L6 21 M16 15.5 L18 21 M6.5 7.5 C 8 6.5, 9 9, 10.5 8 M6.5 11 H13"></path></symbol>
+  <symbol id="tool-ally" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"></circle><path d="M5 8.5 L12 10 L19 8.5 M12 10 V14 M12 14 L8.5 21 M12 14 L15.5 21"></path></symbol>
+  <symbol id="tool-lti" viewBox="0 0 24 24"><path d="M9 3 V7 M15 3 V7"></path><path d="M6.5 7 H17.5 V11 A5.5 5.5 0 0 1 6.5 11 Z"></path><path d="M12 16.5 V21"></path></symbol>
+  <symbol id="tool-capture" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="1.5"></rect><path d="M16 10.5 L21 8 V16 L16 13.5"></path><circle class="solid" cx="7" cy="10.5" r="1.5"></circle></symbol>
+  <symbol id="tool-swift" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2"></rect><path d="M10.5 9 L8.5 11.5 L10.5 14 M13.5 9 L15.5 11.5 L13.5 14"></path><path d="M10.5 18.5 H13.5"></path></symbol>
+  <symbol id="tool-linux" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"></rect><path d="M7 9.5 L10 12 L7 14.5 M12 15 H16"></path></symbol>
+  <symbol id="tool-docker" viewBox="0 0 24 24"><rect x="3" y="13" width="8" height="7"></rect><rect x="13" y="13" width="8" height="7"></rect><rect x="8" y="5" width="8" height="7"></rect><path d="M5.5 13 V20 M15.5 13 V20 M10.5 5 V12"></path></symbol>
+  <symbol id="tool-tailscale" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"></circle><circle cx="19" cy="7" r="2"></circle><circle cx="7" cy="18" r="2"></circle><circle cx="18" cy="17" r="2"></circle><path d="M7 6.3 L17 6.8 M5.4 8 L6.6 16 M9 17.8 L16 17.2 M18.8 9 L18.2 15 M6.5 7.4 L16.5 15.6"></path></symbol>
+  <symbol id="tool-appsscript" viewBox="0 0 24 24"><path d="M8 4 C 5.5 4, 6.5 10, 4 12 C 6.5 14, 5.5 20, 8 20 M16 4 C 18.5 4, 17.5 10, 20 12 C 17.5 14, 18.5 20, 16 20"></path><path class="solid" d="M12.6 7 L9.5 12.6 H12 L11.4 17 L14.5 11.4 H12 Z"></path></symbol>
+  <symbol id="tool-excel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"></rect><path d="M3 9 H21 M3 14 H21 M9 4 V20 M15 4 V20"></path><rect class="solid" x="9" y="9" width="6" height="5"></rect></symbol>
+  <symbol id="tool-powerpoint" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="12" rx="1"></rect><path d="M12 15.5 V20 M8.5 21 H15.5"></path><path d="M7.5 12.5 V10 M11 12.5 V7.5 M14.5 12.5 V9 M17 6.5 L14.5 9"></path></symbol>
+  <symbol id="glyph-build" viewBox="0 0 24 24"><path d="M12 2.6 L20.2 7.3 V16.7 L12 21.4 L3.8 16.7 V7.3 Z"></path><circle cx="12" cy="12" r="3.3"></circle></symbol>
+</svg>
+
+<div class="{{screenClass}}" onKeyDown="{{screenKey}}">
+  <div class="stage" data-stage-slot="hero">
+    <div class="stage-mount">
+      <canvas data-hero-stage aria-label="3D character" style="width:100%;height:100%;display:block"></canvas>
+    </div>
+  </div>
+  <div class="frame-rect" data-frame-rect aria-hidden="true"></div>
+  <div class="scrim scrim-top" aria-hidden="true"></div>
+  <div class="scrim scrim-bottom" aria-hidden="true"></div>
+  <div class="scrim scrim-left" aria-hidden="true"></div>
+  <div class="fx-tone" aria-hidden="true"></div>
+  <sc-if value="{{fx.on}}" hint-placeholder-val="{{ false }}">
+    <div class="{{fx.cls}}" aria-hidden="true">
+      <div class="fx-art" data-fx-art=""></div>
+      <div class="fx-flash"></div>
+      <div class="fx-veil"></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isSelect}}" hint-placeholder-val="{{ false }}">
+  <div class="hud">
+    <header class="bar">
+      <button type="button" class="back-btn" id="back-btn" onClick="{{goHome}}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12 H5"></path><path d="M11 6 L5 12 L11 18"></path></svg>
+        <span>Menu</span>
+      </button>
+      <div class="plate">
+        <h1 class="plate-name" id="plate-name">Jawed Nur</h1>
+        <p class="plate-role">Creative technologist, Event &amp; Technology Specialist at BU School of Law</p>
+      </div>
+      <div class="bar-actions">
+        <nav aria-label="Elsewhere">
+          <ul class="links">
+            <li><a class="text-link" href="assets/Jawed_Nur_Resume_2027.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></li>
+            <li><a class="text-link" href="https://github.com/jawednur" target="_blank" rel="me noopener">GitHub</a></li>
+            <li><a class="text-link" href="https://www.linkedin.com/in/jawednur" target="_blank" rel="me noopener">LinkedIn</a></li>
+          </ul>
+        </nav>
+        <a class="mail-btn" href="mailto:nurjawed@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6 H21 V18 H3 Z"></path><path d="M3 6 L12 13 L21 6"></path></svg>
+          <span>Email me</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="role-block">
+      <p class="role-word"><svg class="glyph" aria-hidden="true"><use href="{{cur.glyphRef}}"></use></svg><span>{{cur.roleLabel}}</span></p>
+      <p class="role-org">{{cur.context}}</p>
+    </div>
+
+    <div class="ident">
+      <h2 class="callsign" id="callsign" tabindex="-1">{{cur.callsign}}</h2>
+      <p class="ident-title">
+        <span>{{cur.title}}</span>
+        <span class="ident-badge"><svg class="glyph" aria-hidden="true"><use href="{{cur.glyphRef}}"></use></svg><span class="badge-word">{{cur.roleLabel}}</span></span>
+      </p>
+    </div>
+
+    <div class="bottom">
+      <p class="{{captionClass}}" aria-live="polite"><span class="cap-who" aria-hidden="true">{{cur.callsign}}</span><span>{{caption}}</span></p>
+
+      <nav class="roster" aria-label="Characters">
+        <div class="roster-scroll">
+          <ul class="roster-groups">
+            <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+              <li class="roster-group">
+                <span class="group-tag" aria-hidden="true"><svg class="glyph"><use href="{{g.glyphRef}}"></use></svg><span>{{g.label}}</span></span>
+                <ul class="tiles" aria-label="{{g.aria}}">
+                  <sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+                    <li>
+                      <button type="button" class="tile" aria-pressed="{{it.pressed}}" aria-label="{{it.aria}}" onClick="{{it.pick}}">
+                        <span class="tile-body">
+                          <span class="tile-face">
+                            <sc-if value="{{it.noPortrait}}" hint-placeholder-val="{{ true }}">
+                              <span class="tile-ph" aria-hidden="true">{{it.mono}}</span>
+                            </sc-if>
+                          </span>
+                          <sc-if value="{{it.hasPortrait}}" hint-placeholder-val="{{ false }}">
+                            <span class="tile-pop"><img src="{{it.portrait}}" alt="" width="512" height="512"></span>
+                          </sc-if>
+                        </span>
+                        <span class="tile-name" aria-hidden="true">{{it.callsign}}</span>
+                      </button>
+                    </li>
+                  </sc-for>
+                </ul>
+              </li>
+            </sc-for>
+          </ul>
+        </div>
+      </nav>
+
+      <button type="button" class="view-btn" id="view-project" aria-expanded="{{drawerExpanded}}" aria-controls="project-drawer" onClick="{{toggleDrawer}}">
+        <span>{{viewLabel}}</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 H19"></path><path d="M13 6 L19 12 L13 18"></path></svg>
+      </button>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+  <div class="home">
+    <div class="home-bar">
+      <button type="button" class="player-btn" id="player-btn" aria-label="Jawed, player card" aria-expanded="{{chipExpanded}}" aria-controls="menu-panel" onClick="{{openChip}}">
+        <span class="pb-face"><img src="{{baseFace}}" alt="" width="512" height="512"></span>
+        <span class="pb-text">
+          <span class="pb-name">Jawed</span>
+          <span class="pb-role"><svg class="glyph" aria-hidden="true"><use href="#glyph-run"></use></svg><span>Technologist main</span></span>
+        </span>
+      </button>
+    </div>
+
+    <div class="home-col">
+      <div class="nameplate">
+        <h1 class="home-name">Jawed Nur</h1>
+        <p class="home-tag"><span>Advertising student at Boston University</span><span>Event &amp; Technology Specialist at BU School of Law</span></p>
+      </div>
+
+      <nav class="menu" aria-label="Main menu" onKeyDown="{{menuKey}}">
+        <ul class="menu-list">
+          <li>
+            <button type="button" class="menu-play" id="menu-play" data-menu-item="" onClick="{{play}}">
+              <span class="mp-word">Play</span>
+              <span class="mp-sub">{{playSub}}</span>
+              <span class="mp-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 H19"></path><path d="M13 6 L19 12 L13 18"></path></svg></span>
+            </button>
+          </li>
+          <sc-for list="{{menu}}" as="m" hint-placeholder-count="4">
+            <li>
+              <button type="button" class="menu-item" id="{{m.domId}}" data-menu-item="" aria-expanded="{{m.expanded}}" aria-controls="menu-panel" onClick="{{m.open}}">
+                <span class="mi-word">{{m.label}}</span>
+                <span class="mi-sub">{{m.sub}}</span>
+              </button>
+            </li>
+          </sc-for>
+        </ul>
+        <ul class="menu-keys" aria-hidden="true">
+          <li><kbd>&#8593;</kbd><kbd>&#8595;</kbd><span>Move</span></li>
+          <li><kbd>Enter</kbd><span>Open</span></li>
+          <li><kbd>Esc</kbd><span>Close</span></li>
+        </ul>
+      </nav>
+    </div>
+
+    <aside class="news" aria-labelledby="news-title">
+      <span class="news-face"><img src="{{news.portrait}}" alt="" width="512" height="512"></span>
+      <h2 class="news-title" id="news-title">New: {{news.callsign}}</h2>
+      <p class="news-text">{{news.text}}</p>
+      <button type="button" class="play-btn news-play" onClick="{{news.play}}">
+        <span>Play as {{news.callsign}}</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 H19"></path><path d="M13 6 L19 12 L13 18"></path></svg>
+      </button>
+    </aside>
+  </div>
+  </sc-if>
+</div>
+
+<sc-if value="{{drawerOpen}}" hint-placeholder-val="{{ false }}">
+  <aside class="drawer" id="project-drawer" aria-labelledby="spec-title" onKeyDown="{{drawerKey}}">
+    <div class="drawer-head">
+      <p class="drawer-callsign">{{cur.callsign}}</p>
+      <button type="button" class="close-btn" aria-label="Close project" onClick="{{closeDrawer}}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"></path></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <div>
+        <h2 class="spec-title" id="spec-title" tabindex="-1">{{cur.title}}</h2>
+        <p class="spec-meta">
+          <sc-if value="{{cur.hasYear}}" hint-placeholder-val="{{ true }}"><span class="spec-year">{{cur.year}}</span></sc-if>
+          <span>{{cur.builtLabel}} {{cur.built}}</span>
+        </p>
+      </div>
+      <p class="spec-desc">{{cur.blurb}}</p>
+
+      <div class="move">
+        <dl>
+          <dt>Signature move</dt>
+          <dd>{{cur.move}}</dd>
+        </dl>
+        <button type="button" class="btn" onClick="{{replay}}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 A8 8 0 1 0 7 5.8"></path><path d="M4 4 V9 H9"></path></svg>
+          <span>Replay move</span>
+        </button>
+      </div>
+
+      <sc-if value="{{showAbilities}}" hint-placeholder-val="{{ true }}">
+        <ul class="abilities" aria-label="What it does">
+          <sc-for list="{{cur.abilities}}" as="ab" hint-placeholder-count="3">
+            <li class="ability">
+              <span class="key" aria-hidden="true">{{ab.num}}</span>
+              <div>
+                <h3>{{ab.name}}</h3>
+                <p>{{ab.text}}</p>
+              </div>
+            </li>
+          </sc-for>
+        </ul>
+      </sc-if>
+
+      <sc-if value="{{showImage}}" hint-placeholder-val="{{ false }}">
+        <figure class="{{cur.shotFigClass}}" id="project-shot">
+          <div class="shot-frame">
+            <sc-if value="{{cur.hasShotBg}}" hint-placeholder-val="{{ false }}">
+              <img class="shot-bg" src="{{cur.shotBg}}" alt="" width="1280" height="800">
+            </sc-if>
+            <img src="{{cur.shot}}" alt="{{cur.shotAlt}}" class="{{cur.shotClass}}" width="1280" height="800">
+            <sc-if value="{{cur.hasGallery}}" hint-placeholder-val="{{ false }}">
+              <button type="button" class="shot-zoom" aria-label="{{cur.zoomLabel}}" onClick="{{openLightbox}}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4 H20 V10"></path><path d="M20 4 L13 11"></path><path d="M10 20 H4 V14"></path><path d="M4 20 L11 13"></path></svg>
+              </button>
+            </sc-if>
+          </div>
+          <figcaption>{{cur.shotCaption}}</figcaption>
+          <sc-if value="{{cur.hasGallery}}" hint-placeholder-val="{{ false }}">
+            <div class="gal-nav">
+              <button type="button" class="gal-btn" aria-label="Previous mockup" onClick="{{galPrev}}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg>
+              </button>
+              <span class="gal-count" aria-live="polite">{{cur.galCount}}</span>
+              <button type="button" class="gal-btn" aria-label="Next mockup" onClick="{{galNext}}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 L16 12 L9 19"></path></svg>
+              </button>
+            </div>
+          </sc-if>
+        </figure>
+      </sc-if>
+
+      <sc-if value="{{showPending}}" hint-placeholder-val="{{ false }}">
+        <p class="shot-empty" id="project-shot-empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5 H21 V19 H3 Z"></path><path d="M3 16 L9 11 L13 15 L16 12 L21 16"></path><circle cx="16" cy="8.5" r="1.5"></circle></svg>
+          <span>{{cur.pending}}</span>
+        </p>
+      </sc-if>
+
+      <sc-if value="{{showShotButton}}" hint-placeholder-val="{{ true }}">
+        <div class="drawer-acts">
+          <button type="button" class="btn" aria-pressed="{{shotPressed}}" onClick="{{toggleShot}}">{{shotLabel}}</button>
+          <sc-if value="{{cur.hasCode}}" hint-placeholder-val="{{ false }}">
+            <a class="text-link" href="{{cur.code}}" target="_blank" rel="noopener">{{cur.codeLabel}}</a>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{cur.isRun}}" hint-placeholder-val="{{ true }}">
+        <section aria-labelledby="stats-title">
+          <h3 class="drawer-stats-title" id="stats-title">At BU Law</h3>
+          <dl class="stats">
+            <div class="stat"><dt>600+</dt><dd>courses built in Blackboard</dd></div>
+            <div class="stat"><dt>12</dt><dd>students on the tech team he managed</dd></div>
+            <div class="stat"><dt>24</dt><dd>classrooms kept running</dd></div>
+            <div class="stat"><dt>3</dt><dd>courtrooms supported</dd></div>
+          </dl>
+        </section>
+      </sc-if>
+    </div>
+    <div class="drawer-foot">
+      <a class="text-link" href="assets/Jawed_Nur_Resume_2027.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      <a class="text-link" href="https://github.com/jawednur" target="_blank" rel="me noopener">GitHub</a>
+      <a class="text-link" href="https://www.linkedin.com/in/jawednur" target="_blank" rel="me noopener">LinkedIn</a>
+      <a class="mail-btn" href="mailto:nurjawed@gmail.com"><span>Email me</span></a>
+    </div>
+  </aside>
+</sc-if>
+
+<sc-if value="{{lbOn}}" hint-placeholder-val="{{ false }}">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="{{lbLabel}}" tabindex="-1" onKeyDown="{{lbKey}}">
+    <img src="{{cur.shot}}" alt="{{cur.shotAlt}}" width="2400" height="1500">
+    <div class="lb-bar">
+      <p class="lb-cap">{{cur.shotCaption}}</p>
+      <div class="gal-nav">
+        <button type="button" class="gal-btn" aria-label="Previous mockup" onClick="{{galPrev}}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg>
+        </button>
+        <span class="gal-count">{{cur.galCount}}</span>
+        <button type="button" class="gal-btn" aria-label="Next mockup" onClick="{{galNext}}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 L16 12 L9 19"></path></svg>
+        </button>
+        <button type="button" class="gal-btn" id="lb-close" aria-label="Close full screen" onClick="{{closeLightbox}}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{panelOpen}}" hint-placeholder-val="{{ false }}">
+  <aside class="panel" id="menu-panel" aria-labelledby="panel-title" onKeyDown="{{panelKey}}">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title" id="panel-title" tabindex="-1">{{pane.title}}</h2>
+        <p class="panel-sub"><svg class="glyph" aria-hidden="true"><use href="#glyph-run"></use></svg><span>{{pane.kicker}}</span></p>
+      </div>
+      <button type="button" class="close-btn" aria-label="{{pane.closeLabel}}" onClick="{{closePanel}}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"></path></svg>
+      </button>
+    </div>
+    <div class="panel-body">
+
+      <sc-if value="{{pane.about}}" hint-placeholder-val="{{ false }}">
+        <div class="panel-sec">
+          <div class="bio">
+            <p>I’m Jawed Nur, an advertising student at Boston University’s College of Communication, working toward my B.S. and graduating in May 2027. I started at BU’s College of General Studies, finished there in 2023, and spent six weeks studying abroad at BU London along the way. Boston is home base.</p>
+            <p>My work lives where creative and technical meet. On the creative side I design in Figma, Photoshop, Illustrator and InDesign, build websites and edit video in Premiere Pro. On the technical side I run Blackboard for BU School of Law: LTI integrations, Blackboard Ally for accessibility, the AI system tied to Blackboard, lecture capture and classroom AV. At home I build my own apps in Swift and keep a Linux server going with Docker and Tailscale. Every character on the roster is one of those projects.</p>
+          </div>
+          <dl class="facts">
+            <div class="fact"><dt>Studying</dt><dd>Advertising (B.S.), BU College of Communication, May 2027</dd></div>
+            <div class="fact"><dt>Graduated</dt><dd>BU College of General Studies, 2023</dd></div>
+            <div class="fact"><dt>Abroad</dt><dd>Six weeks at BU London</dd></div>
+            <div class="fact"><dt>Based in</dt><dd>Boston</dd></div>
+          </dl>
+          <section class="toolkit" aria-labelledby="toolkit-title">
+            <h3 class="sec-title" id="toolkit-title">Toolkit</h3>
+            <div class="tool-group">
+              <h4 class="tool-group-name">Design</h4>
+              <ul class="tool-grid">
+                <li class="tool"><svg class="glyph tool-ico" aria-hidden="true"><use href="#tool-figma"></use></svg><span>Figma</span></li>
+                <li class="tool"><svg class="glyph tool-ico" aria-hidden="true"><use href="#tool-photoshop"></use></svg><span>Photoshop</span></li>
+                <li class="tool"><svg class="glyph tool-ico" aria-hidden="true"><use href="#tool-illustrator"></use></svg><span>Illustrator</span></li>
+                <li class="tool"><svg class="glyph tool-ico" aria-hidden="true"><use href="#tool-indesign"></use></svg><span>InDesign</span></li>
+                <li class="tool"><svg class="glyph tool-ico" aria-hidden="true"><use href="#tool-premiere"></use></svg><span>Premiere Pro</span></li>
+              </ul>
+            </div>
+            <div class="tool-group">
+              <h4 class="tool-group-name">Ed-tech</h4>
+              <ul class="tool-grid">
+                <li class="tool"><svg class="glyph tool-ico" aria-hidden="true"><use href="#tool-blackboard"></use></svg><span>Blackboard</span></li>
+                <li class="tool"><svg class="glyph tool-ico" aria-hidden="true"><use href="#tool-ally"></use></svg><span>Blackboard Ally</span></li>
+                <li class="tool"><svg class="glyph tool-ico" aria-hidden="true"><use href="#tool-lti"></use></svg><span>LTI integrations</span></li>
+                <li class="tool"><svg class="glyph tool-ico" aria-hidden="true"><use href="#tool-capture"></use></svg><span>Lecture capture</span></li>
+              </ul>
+            </div>
+            <div class="tool-group">
+              <h4 class="tool-group-name">Dev and homelab</h4>
+              <ul class="tool-grid">
+                <li class="tool"><svg class="glyph tool-ico" aria-hidden="true"><use href="#tool-swift"></use></svg><span>Swift and Xcode</span></li>
+                <li class="tool"><svg class="glyph tool-ico" aria-hidden="true"><use href="#tool-linux"></use></svg><span>Linux</span></li>
+                <li class="tool"><svg class="glyph tool-ico" aria-hidden="true"><use href="#tool-docker"></use></svg><span>Docker</span></li>
+                <li class="tool"><svg class="glyph tool-ico" aria-hidden="true"><use href="#tool-tailscale"></use></svg><span>Tailscale</span></li>
+                <li class="tool"><svg class="glyph tool-ico" aria-hidden="true"><use href="#tool-appsscript"></use></svg><span>Google Apps Script</span></li>
+              </ul>
+            </div>
+            <div class="tool-group">
+              <h4 class="tool-group-name">Office</h4>
+              <ul class="tool-grid">
+                <li class="tool"><svg class="glyph tool-ico" aria-hidden="true"><use href="#tool-excel"></use></svg><span>Excel</span></li>
+                <li class="tool"><svg class="glyph tool-ico" aria-hidden="true"><use href="#tool-powerpoint"></use></svg><span>PowerPoint</span></li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{pane.career}}" hint-placeholder-val="{{ false }}">
+        <div class="panel-sec">
+          <ol class="history" aria-label="Roles, newest first">
+            <sc-for list="{{career}}" as="c" hint-placeholder-count="7">
+              <li class="{{c.cls}}">
+                <span class="m-face" aria-hidden="true">
+                  <sc-if value="{{c.hasFace}}" hint-placeholder-val="{{ false }}"><img src="{{c.face}}" alt="" width="512" height="512"></sc-if>
+                  <sc-if value="{{c.noFace}}" hint-placeholder-val="{{ true }}"><span class="m-mono">{{c.mono}}</span></sc-if>
+                </span>
+                <p class="m-when">
+                  <sc-if value="{{c.current}}" hint-placeholder-val="{{ false }}"><span class="m-now">Current</span></sc-if>
+                  <span>{{c.dates}}</span>
+                </p>
+                <div class="m-main">
+                  <h3 class="m-role">{{c.role}}</h3>
+                  <sc-if value="{{c.hasFocus}}" hint-placeholder-val="{{ false }}"><p class="m-focus">{{c.focus}}</p></sc-if>
+                  <p class="m-org">{{c.org}}</p>
+                  <sc-if value="{{c.hasLine}}" hint-placeholder-val="{{ true }}"><p class="m-line">{{c.line}}</p></sc-if>
+                  <sc-if value="{{c.hasHero}}" hint-placeholder-val="{{ false }}">
+                    <button type="button" class="play-btn m-play" onClick="{{c.play}}">
+                      <span>Play as {{c.hero}}</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 H19"></path><path d="M13 6 L19 12 L13 18"></path></svg>
+                    </button>
+                  </sc-if>
+                </div>
+              </li>
+            </sc-for>
+          </ol>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{pane.profile}}" hint-placeholder-val="{{ false }}">
+        <div class="panel-sec">
+          <div class="card">
+            <span class="card-face"><img src="{{baseFace}}" alt="" width="512" height="512"></span>
+            <div>
+              <p class="card-callsign">Jawed</p>
+              <p class="card-name">Jawed Nur</p>
+              <p class="card-title">Event &amp; Technology Specialist, BU School of Law</p>
+              <ul class="card-flair">
+                <li class="flair"><svg class="glyph" aria-hidden="true"><use href="#glyph-run"></use></svg><span>Technologist main</span></li>
+                <li class="flair flair-quiet">Class of 2027</li>
+              </ul>
+            </div>
+          </div>
+          <section aria-labelledby="pstats-title">
+            <h3 class="sec-title" id="pstats-title">Career stats</h3>
+            <dl class="pstats">
+              <div class="pstat"><dt>600+</dt><dd>courses built in Blackboard</dd></div>
+              <div class="pstat"><dt>12</dt><dd>students on the tech team I managed</dd></div>
+              <div class="pstat"><dt>24</dt><dd>classrooms supported</dd></div>
+              <div class="pstat"><dt>3</dt><dd>courtrooms supported</dd></div>
+              <div class="pstat"><dt>{{projectCount}}</dt><dd>projects on the roster</dd></div>
+            </dl>
+          </section>
+          <section aria-labelledby="split-title">
+            <h3 class="sec-title" id="split-title">Roster by role</h3>
+            <ul class="split">
+              <sc-for list="{{split}}" as="r" hint-placeholder-count="3">
+                <li><svg class="glyph" aria-hidden="true"><use href="{{r.glyphRef}}"></use></svg><span>{{r.label}}</span><b>{{r.count}}</b></li>
+              </sc-for>
+            </ul>
+          </section>
+          <section class="loadout" aria-labelledby="loadout-title">
+            <h3 class="sec-title" id="loadout-title">Loadout</h3>
+            <div>
+              <h4>Creative</h4>
+              <ul class="chips">
+                <li>Figma</li><li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>Premiere Pro</li><li>Web design</li><li>Video</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Technical</h4>
+              <ul class="chips">
+                <li>Blackboard LMS</li><li>LTI integrations</li><li>Blackboard Ally</li><li>AI system admin</li><li>Lecture capture</li><li>Classroom AV</li><li>Linux</li><li>Docker</li><li>Tailscale</li><li>Swift</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{pane.contact}}" hint-placeholder-val="{{ false }}">
+        <div class="panel-sec contact-sec">
+          <div class="mail-card">
+            <a class="mail-addr" href="mailto:nurjawed@gmail.com">nurjawed@gmail.com</a>
+            <div class="{{botWrapCls}}">
+              <canvas class="bot-canvas" data-contact-bot="" aria-hidden="true"></canvas>
+              <div class="bot-room"></div>
+              <div class="mail-actions">
+                <button type="button" class="{{chat.sendCls}}" onClick="{{startChat}}" aria-expanded="{{chatOnAria}}" aria-controls="chat-sec"><span>Email me</span></button>
+                <button type="button" class="btn" onClick="{{copyEmail}}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8 H20 V20 H8 Z"></path><path d="M16 8 V4 H4 V16 H8"></path></svg>
+                  <span>{{copyLabel}}</span>
+                </button>
+                <span class="copy-note" role="status">{{copyNote}}</span>
+              </div>
+            </div>
+          </div>
+
+          <sc-if value="{{chatOn}}" hint-placeholder-val="{{ false }}">
+          <section class="chat" id="chat-sec" aria-labelledby="chat-title">
+            <div class="chat-head">
+              <h3 class="chat-title" id="chat-title">Leave a note with the mail bot</h3>
+              <p class="chat-step">{{chat.stepLabel}}</p>
+            </div>
+            <p class="{{chat.bubbleCls}}" id="chat-line" aria-live="polite">{{chat.line}}</p>
+            <form class="chat-form" novalidate="" onSubmit="{{chat.submit}}">
+              <sc-if value="{{chat.isName}}" hint-placeholder-val="{{ true }}">
+                <label class="chat-label" for="chat-name">Your name</label>
+                <div class="chat-row">
+                  <input class="chat-input" id="chat-name" name="name" type="text" autocomplete="name" maxlength="60" enterkeyhint="next" aria-invalid="{{chat.badName}}" aria-describedby="chat-line" onInput="{{chat.onName}}" onKeyDown="{{chat.enterKey}}">
+                  <button type="button" class="chat-next" onClick="{{chat.next}}">Next</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{chat.isTopic}}" hint-placeholder-val="{{ false }}">
+                <fieldset class="chat-topics">
+                  <legend class="chat-label">Pick a topic</legend>
+                  <div class="chips">
+                    <sc-for list="{{chat.topics}}" as="tp" hint-placeholder-count="4">
+                      <button type="button" class="chip" aria-pressed="{{tp.pressed}}" onClick="{{tp.pick}}">{{tp.label}}</button>
+                    </sc-for>
+                  </div>
+                </fieldset>
+                <label class="chat-label" for="chat-topic">Or type your own</label>
+                <div class="chat-row">
+                  <input class="chat-input" id="chat-topic" name="topic" type="text" maxlength="60" enterkeyhint="next" aria-invalid="{{chat.badTopic}}" aria-describedby="chat-line" onInput="{{chat.onTopic}}" onKeyDown="{{chat.enterKey}}">
+                  <button type="button" class="chat-next" onClick="{{chat.next}}">Next</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{chat.isMessage}}" hint-placeholder-val="{{ false }}">
+                <label class="chat-label" for="chat-msg">Your message</label>
+                <textarea class="chat-input chat-area" id="chat-msg" name="message" rows="5" maxlength="1000" aria-invalid="{{chat.badMessage}}" aria-describedby="chat-line chat-count" onInput="{{chat.onMessage}}" onKeyDown="{{chat.msgKey}}"></textarea>
+                <div class="chat-meta">
+                  <span class="chat-hint">{{chat.keyHint}}</span>
+                  <span class="chat-count" id="chat-count">{{chat.count}}</span>
+                </div>
+                <div class="chat-actions">
+                  <button type="button" class="chat-next" onClick="{{chat.next}}">Review note</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{chat.isReview}}" hint-placeholder-val="{{ false }}">
+                <dl class="note">
+                  <div class="note-row"><dt>Name</dt><dd>{{chat.name}}</dd></div>
+                  <div class="note-row"><dt>Topic</dt><dd>{{chat.topic}}</dd></div>
+                  <div class="note-row"><dt>Message</dt><dd class="note-msg">{{chat.message}}</dd></div>
+                </dl>
+                <p class="chat-hint">Send opens your email app with this note filled in, addressed to nurjawed@gmail.com. You hit Send there.</p>
+                <div class="chat-actions">
+                  <button type="button" class="btn" id="chat-edit" onClick="{{chat.edit}}" aria-disabled="{{chat.sendingAria}}">Edit</button>
+                  <button type="button" class="chat-send" id="chat-send" onClick="{{chat.next}}" aria-disabled="{{chat.sendingAria}}">
+                    <span>Send it</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 H19"></path><path d="M13 6 L19 12 L13 18"></path></svg>
+                  </button>
+                </div>
+              </sc-if>
+              <sc-if value="{{chat.isSent}}" hint-placeholder-val="{{ false }}">
+                <div class="sent-box">
+                  <p class="sent-title" id="sent-title" tabindex="-1">Opening your email app…</p>
+                  <p class="sent-copy">Your note is filled in there. Hit Send and it goes to Jawed. Nothing opened? Copy the message and email it to <a href="mailto:nurjawed@gmail.com">nurjawed@gmail.com</a>.</p>
+                  <div class="chat-actions">
+                    <a class="btn" href="{{chat.mailto}}" target="_blank" rel="noopener">Open email app</a>
+                    <button type="button" class="btn" onClick="{{chat.copyMsg}}">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8 H20 V20 H8 Z"></path><path d="M16 8 V4 H4 V16 H8"></path></svg>
+                      <span>{{chat.copyLabel}}</span>
+                    </button>
+                    <span class="copy-note" role="status">{{chat.copyNote}}</span>
+                  </div>
+                </div>
+              </sc-if>
+              <div class="chat-foot">
+                <sc-if value="{{chat.canBack}}" hint-placeholder-val="{{ false }}">
+                  <button type="button" class="link-btn" onClick="{{chat.back}}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12 H5"></path><path d="M11 6 L5 12 L11 18"></path></svg>
+                    <span>Back</span>
+                  </button>
+                </sc-if>
+                <sc-if value="{{chat.canRestart}}" hint-placeholder-val="{{ false }}">
+                  <button type="button" class="link-btn" onClick="{{chat.restart}}">Start over</button>
+                </sc-if>
+              </div>
+            </form>
+          </section>
+          </sc-if>
+
+          <ul class="elsewhere" aria-label="Elsewhere">
+            <li><a class="text-link" href="assets/Jawed_Nur_Resume_2027.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></li>
+            <li><a class="text-link" href="https://github.com/jawednur" target="_blank" rel="me noopener">GitHub</a></li>
+            <li><a class="text-link" href="https://www.linkedin.com/in/jawednur" target="_blank" rel="me noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+      </sc-if>
+
+    </div>
+  </aside>
+</sc-if>
+
+<section class="tools-band" aria-labelledby="tools-title">
+  <h2 id="tools-title">Tools</h2>
+  <div class="tool-groups">
+    <div class="tool-group">
+      <h3>Design and video</h3>
+      <ul class="tools">
+        <li>Figma</li>
+        <li>Photoshop</li>
+        <li>Illustrator</li>
+        <li>InDesign</li>
+        <li>Premiere Pro</li>
+      </ul>
+    </div>
+    <div class="tool-group">
+      <h3>Systems</h3>
+      <ul class="tools">
+        <li>Blackboard</li>
+        <li>LTI</li>
+        <li>Blackboard Ally</li>
+        <li>AI systems</li>
+        <li>Lecture capture</li>
+        <li>Docker</li>
+        <li>Tailscale</li>
+        <li>Swift</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>Jawed Nur. Say hello at <a href="mailto:nurjawed@gmail.com">nurjawed@gmail.com</a>.</p>
+</footer>
+  </template>
+</body>
+</html>
