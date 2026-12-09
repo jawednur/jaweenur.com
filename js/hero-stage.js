@@ -666,6 +666,52 @@
         ];
       }
     },
+    community: {
+      label: 'Community', outfit: 'Plum beanie + caterpillar bib', accent: '#e6d389', rim: 0.75,
+      palette: { Main: '#f8e8cc', Grey: '#914e56', Black: '#2f2a35' },
+      items: function (B) {
+        var R = B.R, h = R.head, t = R.torso;
+        var maroon = B.mat('#914e56'), cream = B.mat('#fbf4e6'), gold = B.mat('#e6d389', { rough: 0.4 }), dark = B.mat('#2f2a35');
+        // café cap: crown seated over the head like the hard hat, gold band, short front brim
+        var rx = h.s.x / 2 + 0.01, rz = h.s.z / 2 + 0.01;
+        var cap = B.group(), capM = B.mat('#914e56', { double: true });
+        B.mesh(cap, new THREE.SphereGeometry(1, 22, 9, 0, Math.PI * 2, 0, Math.PI / 2), capM, null, null, [rx, 0.44, rz]);
+        B.mesh(cap, new THREE.CylinderGeometry(1, 1, 0.08, 26, 1, true), B.mat('#e6d389', { double: true }), [0, 0.04, 0], null, [rx + 0.006, 1, rz + 0.006]);
+                B.mesh(cap, new THREE.IcosahedronGeometry(0.085, 1), gold, [0, 0.5, 0]);
+        B.refs.cap = cap;
+        // apron: bib + pocket + gold tie loop, worn on the torso front
+        var ap = B.group();
+        B.mesh(ap, B.slab(0.56, 0.62, 0.025, 0.05), cream, [0, 0, 0]);
+        [['#b4551f', -0.18], ['#97800f', -0.06], ['#2e6f63', 0.06], ['#5a3a4e', 0.18]].forEach(function (sg) { B.mesh(ap, B.slab(0.115, 0.07, 0.034, 0.03), B.mat(sg[0]), [sg[1], -0.12, 0.004]); });
+        B.mesh(ap, new THREE.SphereGeometry(0.045, 10, 8), B.mat('#2f2a35'), [0.27, -0.12, 0.02]);
+        B.mesh(ap, new THREE.BoxGeometry(0.16, 0.035, 0.03), gold, [0, 0.21, 0.006]);
+        [-1, 1].forEach(function (sx) { B.strap(ap, [sx * 0.22, 0.3, -0.01], [sx * 0.12, 0.52, -0.12], 0.04, 0.012, dark); });
+        B.refs.apron = ap;
+        // stock tablet, left hand
+        var tb = B.group();
+        B.mesh(tb, B.slab(0.36, 0.48, 0.04, 0.05), dark, [0, 0, 0.02]);
+        var st = B.tex(112, 150, drawFeed);
+        B.refs.stockTex = st;
+        B.screen(tb, 0.3, 0.41, st, [0, 0, 0.042], 0.85);
+        B.refs.tablet = tb;
+        // handheld stock scanner, right hand: small screen in front, red read window on the back
+        var sc = B.group();
+        B.mesh(sc, B.slab(0.2, 0.36, 0.05, 0.05), B.mat('#4d303f'), [0, 0, 0.025]);
+        B.mesh(sc, B.slab(0.21, 0.12, 0.055, 0.03), gold, [0, 0.13, 0.026]);
+        var sct = B.tex(32, 48, function (c, w, hh, on) { c.fillStyle = '#fbf4e6'; c.fillRect(0, 0, w, hh); c.fillStyle = on ? '#e6d389' : '#dfd0ae'; c.fillRect(0, 0, w, 11); c.fillStyle = '#2f2a35'; c.fillRect(4, 16, 20, 3); c.fillStyle = on ? '#914e56' : '#b9a9a0'; for (var i = 0; i < 4; i++) c.fillRect(4, 24 + i * 5, 24 - i * 3, 2); c.fillStyle = on ? '#2e6f63' : '#c9bfb5'; c.fillRect(4, 42, 10, 3); });
+        B.refs.scanTex = sct;
+        B.screen(sc, 0.14, 0.18, sct, [0, -0.04, 0.052], 0.8);
+        B.refs.laser = B.mat('#e6d389', { emissive: '#e6d389', ei: 0.3 });
+        B.refs.laserDot = B.mesh(sc, new THREE.BoxGeometry(0.12, 0.03, 0.01), B.refs.laser, [0, 0.13, -0.003]);
+        B.refs.scanner = sc;
+        return [
+          { name: 'cap', slot: 'head', at: V3(h.c.x, h.max.y - 0.36, h.c.z), obj: cap },
+          { name: 'apron', slot: 'torso', at: V3(0, t.min.y + 0.3, t.max.z + 0.015), obj: ap },
+          B.grip('L', tb, { inward: 0.1, along: 0.1 }, 'tablet'),
+          B.grip('R', sc, { inward: 0.1, along: 0.06 }, 'scanner')
+        ];
+      }
+    },
     a11y: {
       label: 'A11y', accent: '#ffe14d', rim: 0.75,
       palette: { Main: '#e6e4de', Grey: '#17191d', Black: '#111317' },
@@ -1048,6 +1094,28 @@
     c.fillStyle = done > 0.5 ? '#3f8f5a' : '#8e2b23'; c.fillRect(8, hh - 16, w - 16, 10);
     if (done > 0.5) { c.strokeStyle = '#f7efe1'; c.lineWidth = 3; c.beginPath(); c.moveTo(w / 2 - 8, hh - 11); c.lineTo(w / 2 - 2, hh - 7); c.lineTo(w / 2 + 9, hh - 15); c.stroke(); }
   }
+  // community (Neighbor): the Community Resources phone. o = { rows: 0..5 found rows lit, done: 0..1, hi: row flash }
+  var FEED_HUE = ['#b4551f', '#97800f', '#2e6f63', '#5a3a4e', '#b4551f'];
+  function drawFeed(c, w, hh, o) {
+    o = o || {}; var rows = o.rows == null ? 5 : o.rows, done = o.done || 0;
+    c.fillStyle = '#fbf4e6'; c.fillRect(0, 0, w, hh);
+    c.fillStyle = '#2f2a35'; c.fillRect(8, 8, 52, 7);                                     // "Help nearby"
+    c.fillStyle = '#9b8f9e'; c.fillRect(8, 18, 34, 3);
+    var segs = [0.26, 0.24, 0.26, 0.24], x = 8, bw = w - 26;                              // the caterpillar band
+    segs.forEach(function (f, i) { c.fillStyle = FEED_HUE[i]; c.fillRect(x, 27, bw * f, 6); x += bw * f; });
+    c.fillStyle = '#2f2a35'; c.beginPath(); c.arc(w - 10, 30, 5, 0, 7); c.fill();
+    var y0 = 40, rh = (hh - y0 - 24) / 5;
+    for (var i = 0; i < 5; i++) {
+      var y = y0 + i * rh, on = i < rows;
+      c.fillStyle = on ? '#f6eab8' : '#f6eed9'; c.fillRect(6, y + 1, w - 12, rh - 3);
+      if (o.hi === i) { c.fillStyle = 'rgba(255,255,255,0.7)'; c.fillRect(6, y + 1, w - 12, rh - 3); }
+      c.fillStyle = FEED_HUE[i]; c.fillRect(8, y + 3, 3, rh - 7);
+      c.fillStyle = '#2f2a35'; c.fillRect(16, y + rh * 0.2, 40 + (i * 13 % 24), 3);
+      c.fillStyle = on ? '#2e6f63' : '#a99fa9'; c.fillRect(16, y + rh * 0.55, 28 + (i * 9 % 16), 2.5);
+    }
+    c.fillStyle = '#914e56'; c.fillRect(8, hh - 18, w - 16, 11);
+    if (done > 0.5) { c.strokeStyle = '#f8e8cc'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(w / 2 - 7, hh - 12); c.lineTo(w / 2 - 2, hh - 8); c.lineTo(w / 2 + 8, hh - 16); c.stroke(); }
+  }
   function drawLabel(c, w, hh, txt) {
     c.clearRect(0, 0, w, hh);
     c.fillStyle = 'rgba(15,27,36,0.85)'; c.fillRect(0, 0, w, hh);
@@ -1077,6 +1145,7 @@
     bulk:          { name: 'Sort the semester',  beats: [{ t: 0, caption: 'Sorting the semester…' }, { t: 1.3, caption: 'Every course in its place.' }, { t: 3.2, caption: 'Filed.' }] },
     clearlyenergy: { name: 'Sketch the site',    beats: [{ t: 0, caption: 'Sketching the site…' }, { t: 1.6, caption: 'Header, hero, two columns.' }, { t: 3.4, caption: 'Ship it.' }] },
     qesst:         { name: 'Catch the light',    beats: [{ t: 0, caption: 'Catching the light…' }, { t: 1.3, caption: 'Charging.' }, { t: 2.9, caption: 'Say cheese!' }] },
+    community:     { name: 'Find the help',      beats: [{ t: 0, caption: 'Who needs what?' }, { t: 1.2, caption: 'Food, a coat, a lease, a clinic…' }, { t: 3.4, caption: 'Help, found.' }] },
     toastique:     { name: 'Count the stock',    beats: [{ t: 0, caption: 'Stocktake…' }, { t: 1.2, caption: 'Bread, avocado, oat milk…' }, { t: 3.4, caption: 'All stocked.' }] },
     renoscan:      { name: 'Measure the room',   beats: [{ t: 0, caption: 'Scanning the room…' }, { t: 1.6, caption: 'Walls, door, window.' }, { t: 3.1, caption: 'Floor plan ready.' }] },
     a11y:          { name: 'Fix the deck',       beats: [{ t: 0, caption: 'Checking the deck…' }, { t: 1.3, caption: 'Contrast, alt text, reading order.' }, { t: 3.4, caption: 'Every slide passes.' }] },
@@ -1534,6 +1603,81 @@
       ]);
     },
 
+    community: function (x) {
+      var r = x.refs, B = x.B;
+      x.save(r.laser, ['emissiveIntensity']);
+      x.onRestore(function () { r.stockTex.userData.redraw(); r.scanTex.userData.redraw(); });
+      // five pantry items rise in an arc in front of him, each is scanned in turn, then they drop into the tablet
+      var shelf = new THREE.Group(); x.fx(shelf);
+      var ITEMS = [
+        function (g) { B.mesh(g, B.slab(0.3, 0.24, 0.05, 0.04), B.mat('#b4551f'), [0, 0, 0]); B.mesh(g, B.slab(0.3, 0.06, 0.055, 0.02), B.mat('#fbf4e6'), [0, 0.1, 0.004]); },   // event flyer
+        function (g) { B.mesh(g, B.slab(0.26, 0.2, 0.2, 0.05), B.mat('#97800f'), [0, 0, 0]); B.mesh(g, B.slab(0.28, 0.05, 0.22, 0.02), B.mat('#e6d389'), [0, 0.1, 0]); },   // free box
+        function (g) { B.mesh(g, new THREE.CylinderGeometry(0.14, 0.14, 0.05, 14), B.mat('#2e6f63'), [0, 0, 0], [Math.PI / 2, 0, 0]); B.mesh(g, new THREE.BoxGeometry(0.02, 0.1, 0.06), B.mat('#fbf4e6'), [0, 0.03, 0.03]); },   // always-on clock
+        function (g) { B.mesh(g, B.slab(0.22, 0.3, 0.04, 0.03), B.mat('#5a3a4e'), [0, 0, 0]); for (var q = 0; q < 3; q++) B.mesh(g, new THREE.BoxGeometry(0.14, 0.02, 0.045), B.mat('#fbf4e6'), [0, 0.07 - q * 0.06, 0.012]); },   // form
+        function (g) { B.mesh(g, new THREE.CylinderGeometry(0.14, 0.15, 0.08, 16), B.mat('#914e56', { emissive: '#71383f', ei: 0.2 }), [0, 0, 0], [Math.PI / 2, 0, 0]); B.mesh(g, new THREE.BoxGeometry(0.16, 0.04, 0.09), B.mat('#f8e8cc'), [0, 0, 0.01]); B.mesh(g, new THREE.BoxGeometry(0.04, 0.16, 0.09), B.mat('#f8e8cc'), [0, 0, 0.01]); }   // the Need key
+      ];
+      var rad = 1.55, angs = [84, 71, 58, 45, 32], pops = [];        // an arc out to his right-front, clear of the body
+      var ring = radialSprite('rgba(246,234,184,1)', 'rgba(230,211,137,0)');
+      ITEMS.forEach(function (mk, i) {
+        var g = new THREE.Group(); mk(g); shelf.add(g);
+        var a = angs[i] * DEG, home = V3(-Math.sin(a) * rad, i % 2 ? 1.28 : 0.98, Math.cos(a) * rad);
+        var glow = glowSprite(ring, 0); glow.scale.setScalar(0.62); g.add(glow);
+        g.position.set(home.x, -0.4, home.z); g.scale.setScalar(0.01);
+        pops.push({ g: g, home: home, glow: glow });
+        x.tl.tween(0.25 + i * 0.09, 0.5, function (k) { g.position.y = -0.4 + (home.y + 0.4) * k; g.scale.setScalar(Math.max(0.01, k) * 1.3); }, 'back');
+        x.tl.every(0.75 + i * 0.09, 2.6, function (lt) { g.position.y = home.y + Math.sin(lt * 3 + i) * 0.03; g.rotation.y = lt * 0.8 + i; });
+      });
+      // scanner up; a red beam from its read window to each item in turn
+      x.holdPose(0.15, 0.4, [['tabL', 1], ['scanR', 1]]);
+      x.release(3.3, 0.45, ['UpperArmR', 'LowerArmR', 'Palm2R']);
+      x.pose(0.3, 0.4, 'Head_1', [0.15, 0, 0]);
+      var beamGeo = new THREE.CylinderGeometry(0.012, 0.012, 1, 5, 1, true); beamGeo.translate(0, 0.5, 0); beamGeo.rotateX(Math.PI / 2);
+      var beam = new THREE.Mesh(beamGeo, B.glow('#e6d389', 0.9)); beam.visible = false; beam.frustumCulled = false; shelf.add(beam);
+      // the beam is aimed at render time, after the arm poses land (the timeline runs before them)
+      var src = V3(), aim = { p: null, k: 0 };
+      beam.onBeforeRender = function () {
+        if (!aim.p) return;
+        r.laserDot.getWorldPosition(src); shelf.worldToLocal(src);
+        var dv = aim.p.g.position.clone().sub(src), len = dv.length();
+        beam.position.copy(src); beam.quaternion.setFromUnitVectors(V3(0, 0, 1), dv.normalize());
+        beam.scale.set(1, 1, Math.max(0.01, len * Math.min(1, aim.k * 3)));
+        beam.updateMatrix(); beam.updateMatrixWorld();
+      };
+      pops.forEach(function (p, i) {
+        var t0 = 0.95 + i * 0.42;
+        x.tl.tween(t0, 0.3, function (k) {
+          aim.p = p; aim.k = k; beam.visible = k < 1;
+          r.laser.emissiveIntensity = 2.5;
+          var hd = x.poseOf('Head_1'); hd.tx = 0.1; hd.ty = p.home.x * 0.3; hd.rate = 14;
+        }, 'l');
+        x.tl.at(t0 + 0.3, function () { r.laser.emissiveIntensity = 0.3; r.scanTex.userData.redraw(true); r.stockTex.userData.redraw({ rows: i + 1, hi: i }); });
+        x.tl.tween(t0 + 0.3, 0.5, function (k) { p.glow.material.opacity = Math.sin(k * Math.PI) * 0.9; p.g.scale.setScalar(1.3 * (1 + 0.18 * Math.sin(k * Math.PI))); }, 'l');
+      });
+      x.tl.at(3.1, function () { beam.visible = false; r.scanTex.userData.redraw(false); });
+      x.pose(3.1, 0.4, 'Head_1', [0.3, 0.1, 0]);
+      x.pose(4.0, 0.5, 'Head_1', [0, 0, 0]);
+      // everything drops into the tablet, which fills up and shows the check
+      var tabP = V3();
+      pops.forEach(function (p, i) {
+        var from = null;
+        x.tl.tween(3.25 + i * 0.07, 0.45, function (k) {
+          if (!from) { from = p.g.position.clone(); x.pos(r.tablet, tabP); }
+          p.g.position.copy(from).lerp(tabP, k); p.g.position.y += Math.sin(k * Math.PI) * 0.25;
+          p.g.scale.setScalar(Math.max(0.01, 1.3 * (1 - k)));
+        }, 'i');
+      });
+      x.tl.tween(3.7, 0.5, function (k) { r.stockTex.userData.redraw({ rows: 5, done: k }); }, 'o');
+      x.play(0.1, 'Yes');
+      x.play(4.0, 'ThumbsUp');
+      x.tl.at(5.3, function () {});
+      x.cam([
+        { t: 1.0, az: 18, y: 1.05, d: 1.1, lx: -0.7, ly: 1.1, e: 'i' },   // pull back to see him and the items together
+        { t: 2.9, az: -6, y: 1.2, d: 1.02, lx: -0.6, ly: 1.1 },           // drift along the row as each one is scanned
+        { t: 4.1, az: 14, y: 1.5, d: 0.85, lx: 0, ly: 1.1 },              // back onto him and the full tablet
+        { t: 5.3, home: true, e: 'o' }
+      ]);
+    },
+
     renoscan: function (x) {
       var r = x.refs, B = x.B;
       x.save(r.lidar, ['emissiveIntensity']);
@@ -1794,7 +1938,7 @@
   function bump(t, a, b, r) { return Math.min(smooth01((t - a) / r), smooth01((b - t) / r)); }
   var IDLES = { base: 'hillWalk', scraper: 'readTablet', homelab: 'groove', flipper: 'tinker',
                 bulk: 'fileCheck', clearlyenergy: 'doodle', qesst: 'scout',
-                renoscan: 'scanCheck', a11y: 'inspect', pinkytoe: 'holoType', bbtour: 'flagWave', toastique: 'stockTake' };
+                renoscan: 'scanCheck', a11y: 'inspect', pinkytoe: 'holoType', bbtour: 'flagWave', toastique: 'stockTake', community: 'stockTake' };
   // Item-use arm poses (character-space offsets, see w.pose). Measured against the grip frames so
   // held items sit in the hand with the fingers behind them and the screen toward the eyes.
   var HOLD = {
@@ -3826,6 +3970,7 @@
     bbtour:        { callsign: 'Guide',     role: 'RUN',   project: 'Blackboard onboarding (tour + bulk users)' },
     a11y:          { callsign: 'Contrast',  role: 'RUN',   project: 'PowerPoint accessibility checker' },
     toastique:     { callsign: 'Pantry',    role: 'RUN',   project: 'Toastique inventory concept' },
+    community:     { callsign: 'Neighbor',  role: 'BUILD', project: 'Community Resources App' },
     clearlyenergy: { callsign: 'Sketch',    role: 'MAKE',  project: 'ClearlyEnergy web mockups' },
     qesst:         { callsign: 'Solstice',  role: 'MAKE',  project: 'QESST youth STEM media' },
     pinkytoe:      { callsign: 'Courier',   role: 'MAKE',  project: 'The Pinky Toe, powered by PISCOC' },
