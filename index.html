@@ -196,15 +196,16 @@
       </nav>
     </div>
 
-    <aside class="news" aria-labelledby="news-title">
-      <span class="news-face"><img src="{{news.portrait}}" alt="" width="512" height="512"></span>
-      <h2 class="news-title" id="news-title">New: {{news.callsign}}</h2>
-      <p class="news-text">{{news.text}}</p>
-      <button type="button" class="play-btn news-play" onClick="{{news.play}}">
-        <span>Play as {{news.callsign}}</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 H19"></path><path d="M13 6 L19 12 L13 18"></path></svg>
-      </button>
-    </aside>
+    <sc-if value="{{np.show}}" hint-placeholder-val="{{ false }}">
+      <aside class="{{np.cls}}" aria-labelledby="np-label">
+        <p class="np-label" id="np-label"><span class="np-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>{{np.label}}</p>
+        <a class="np-song" href="{{np.url}}" target="_blank" rel="noopener" aria-label="{{np.aria}}">
+          <span class="np-art"><img src="{{np.art}}" alt="" width="300" height="300"><span class="np-tape" aria-hidden="true"></span></span>
+          <span class="np-text"><span class="np-name">{{np.name}}</span><span class="np-artist">{{np.artist}}</span></span>
+        </a>
+        <a class="np-src" href="https://github.com/jawednur/spotify-badge" target="_blank" rel="noopener">Live from my Spotify badge</a>
+      </aside>
+    </sc-if>
   </div>
   </sc-if>
 </div>

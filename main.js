@@ -184,6 +184,17 @@ window.addEventListener('load', function () {
 class App extends View {
   componentDidMount() {
     this.tries = 0; this.lastScreen = this.screenOf(); this.bootStage();
+    // now playing: the Spotify badge's JSON mode, refreshed every minute while the tab is visible
+    this.loadNP = () => {
+      if (document.hidden) return;
+      fetch('https://spotify-badge-two-rouge.vercel.app/api/spotify?format=json')
+        .then(r => r.ok ? r.json() : null)
+        .then(d => { if (d && d.track) this.setState({ np: d }); })
+        .catch(() => {});
+    };
+    this.loadNP();
+    this.npTimer = setInterval(this.loadNP, 60000);
+    document.addEventListener('visibilitychange', this.loadNP);
     // phones: keep the focused chat field in view when the on-screen keyboard opens
     this.onChatFocus = () => {
       const el = document.activeElement;
@@ -194,6 +205,8 @@ class App extends View {
   }
   componentWillUnmount() {
     this.disposeBot();
+    clearInterval(this.npTimer);
+    document.removeEventListener('visibilitychange', this.loadNP);
     document.removeEventListener('focusin', this.onChatFocus);
     if (window.visualViewport) window.visualViewport.removeEventListener('resize', this.onChatFocus);
     clearTimeout(this.stageTimer); clearTimeout(this.reframeTimer); clearTimeout(this.copyTimer); this.clearFx && this.clearFx(); this.clearCaptions && this.clearCaptions(); if (this.stage) { try { this.stage.dispose(); } catch (e) {} } }
@@ -897,7 +910,6 @@ class App extends View {
         play: () => { if (h) this.goSelect(h.id); }
       };
     });
-    const newest = byId('toastique');
     const imp = isHome ? 0 : (st.impact || 0);
     const fx = { on: imp >= 1 && imp <= 5 || imp === 7, cls: imp === 7 ? 'fx fx-fade' : 'fx fx-p' + imp };
     const impCls = imp >= 1 && imp <= 5 ? ' impact-p' + imp : imp === 6 ? ' impact-done' : '';
@@ -914,7 +926,17 @@ class App extends View {
       baseFace: byId('base').portrait,
       chipExpanded: panelId === 'profile' ? 'true' : 'false',
       openChip: () => { if (panelId === 'profile') this.closePanel(); else this.openPanel('profile', 'player-btn'); },
-      news: { callsign: newest.callsign, portrait: newest.portrait, text: 'An inventory concept for Toastique: stock by location, prep logged from recipes, and room-by-room stocktakes.', play: () => this.goSelect('toastique') },
+      np: (() => {
+        const t = st.np && st.np.track;
+        if (!t || !t.url) return { show: false };
+        const playing = !!st.np.playing;
+        return {
+          show: true, cls: 'news np' + (playing ? ' is-playing' : ''),
+          label: playing ? 'Now playing' : 'Last played',
+          name: t.name, artist: t.artist, art: t.art || '', url: t.url,
+          aria: (playing ? 'Now playing: ' : 'Last played: ') + t.name + ' by ' + t.artist + ', opens in Spotify'
+        };
+      })(),
       panelOpen: !!panelId,
       pane,
       career,
