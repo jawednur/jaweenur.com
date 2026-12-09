@@ -3714,6 +3714,61 @@
       requestRender();
     }
 
+    // ---------- pet: touch the bot while it idles -> it hops and a heart floats up ----------
+    var tap = { x: 0, y: 0, t: 0, id: -1 };
+    var hop = { t: -1, dur: 0.55 }, hearts = [];
+    var heartGeo = null;
+    function makeHeartGeo() {
+      var sh = new THREE.Shape();
+      sh.moveTo(0, -0.5);
+      sh.bezierCurveTo(-0.15, -0.35, -0.55, -0.1, -0.55, 0.18);
+      sh.bezierCurveTo(-0.55, 0.45, -0.18, 0.55, 0, 0.3);
+      sh.bezierCurveTo(0.18, 0.55, 0.55, 0.45, 0.55, 0.18);
+      sh.bezierCurveTo(0.55, -0.1, 0.15, -0.35, 0, -0.5);
+      return new THREE.ShapeGeometry(sh, 12);
+    }
+    function tryPet(cx, cy) {
+      if (perf || disposed || hop.t >= 0 || !mixer) return;
+      var r = canvas.getBoundingClientRect();
+      var feet = pivot.localToWorld(V3(0, 0, 0)).project(camera);
+      var head = pivot.localToWorld(V3(0, H, 0)).project(camera);
+      var fx = (feet.x * 0.5 + 0.5) * r.width + r.left, fy = (-feet.y * 0.5 + 0.5) * r.height + r.top;
+      var hx = (head.x * 0.5 + 0.5) * r.width + r.left, hy = (-head.y * 0.5 + 0.5) * r.height + r.top;
+      var hgt = Math.abs(fy - hy), halfW = Math.max(hgt * 0.32, 24);
+      var mx = (fx + hx) / 2;
+      if (cy < Math.min(fy, hy) - hgt * 0.05 || cy > Math.max(fy, hy) + hgt * 0.05 || Math.abs(cx - mx) > halfW) return;
+      hop.t = 0;
+      if (!heartGeo) heartGeo = makeHeartGeo();
+      var m = new THREE.Mesh(heartGeo, new THREE.MeshBasicMaterial({ color: accent.clone(), transparent: true, opacity: 0, depthTest: false, toneMapped: false, side: THREE.DoubleSide }));
+      m.renderOrder = 50; m.frustumCulled = false; m.scale.setScalar(0.0001);
+      scene.add(m);
+      hearts.push({ m: m, t: 0, x: (Math.random() - 0.5) * 0.12 });
+      requestRender();
+    }
+    function updatePet(dt) {
+      if (hop.t >= 0) {
+        if (perf) { hop.t = -1; pivot.position.y = 0; }
+        else {
+          hop.t += dt;
+          var u = Math.min(hop.t / hop.dur, 1);
+          pivot.position.y = Math.sin(u * Math.PI) * H * 0.2;
+          if (u >= 1) { hop.t = -1; pivot.position.y = 0; }
+        }
+      }
+      for (var i = hearts.length - 1; i >= 0; i--) {
+        var h = hearts[i]; h.t += dt;
+        var u2 = h.t / 1.5;
+        if (u2 >= 1) { scene.remove(h.m); h.m.material.dispose(); hearts.splice(i, 1); continue; }
+        var base = pivot.localToWorld(V3(0, H * 1.08, 0));
+        var pop = u2 < 0.18 ? THREE.MathUtils.smoothstep(u2 / 0.18, 0, 1) * 1.25 : 1.25 - 0.25 * Math.min((u2 - 0.18) / 0.15, 1);
+        h.m.position.set(base.x, base.y + u2 * H * 0.35, base.z);
+        h.m.position.x += h.x * Math.sin(u2 * 6);
+        h.m.quaternion.copy(camera.quaternion);
+        h.m.scale.setScalar(Math.max(pop, 0.0001) * H * 0.17);
+        h.m.material.opacity = u2 < 0.7 ? 1 : 1 - (u2 - 0.7) / 0.3;
+      }
+    }
+
     // ---------- input ----------
     function onPointerMove(e) {
       var r = canvas.getBoundingClientRect();
@@ -3730,6 +3785,7 @@
       }
     }
     function onPointerDown(e) {
+      tap.x = e.clientX; tap.y = e.clientY; tap.t = performance.now(); tap.id = e.pointerId;
       if (perf) return;                                         // no drag-rotate while performing
       if (e.button !== undefined && e.button !== 0) return;
       drag.active = true; drag.id = e.pointerId; drag.lastX = e.clientX; drag.vel = 0; drag.t = performance.now();
@@ -3737,6 +3793,9 @@
       canvas.style.cursor = 'grabbing';
     }
     function onPointerUp(e) {
+      if (e.type === 'pointerup' && e.pointerId === tap.id && !perf && performance.now() - tap.t < 450 &&
+          Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 10) tryPet(e.clientX, e.clientY);
+      tap.id = -1;
       if (!drag.active || e.pointerId !== drag.id) return;
       drag.active = false;
       if (performance.now() - drag.t > 80) drag.vel = 0;       // held still before release: no fling
@@ -3815,6 +3874,7 @@
       motion.update(dt);
       updateFolds(dt);
       var performing = updatePerf(dt);
+      updatePet(dt);
       if (!performing) { poseReset(); layerReset(); updateIdle(dt); }
       for (var hn in poseHold) poseSet(hn, poseHold[hn][0], poseHold[hn][1], poseHold[hn][2], 30);   // test hook
       syncTread();
