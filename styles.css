@@ -1249,3 +1249,31 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 24px; 
 /* view layer: conditional blocks take no box of their own */
 sc-if { display: contents; }
 .noscript { max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem; font: 16px/1.5 system-ui, sans-serif; color: #e9efe9; }
+
+/* ---------- "turn your phone" hint (phones held upright, shown once per visit) ---------- */
+.rotate-hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(var(--space-4, 16px), env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 12px);
+  width: min(92vw, 380px);
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  background: var(--color-panel);
+  border: 1px solid var(--color-hairline);
+  color: var(--color-ink);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.5);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+.rotate-hint.is-on { opacity: 1; transform: translate(-50%, 0); }
+.rotate-hint-icon { flex: none; color: var(--color-accent); animation: rotate-hint-turn 2.4s ease-in-out 0.6s 2; }
+.rotate-hint-text { flex: 1; }
+.rotate-hint-ok { flex: none; padding: 8px 12px; border: 0; background: var(--color-accent); color: var(--color-accent-ink); font: inherit; font-weight: 700; cursor: pointer; }
+@keyframes rotate-hint-turn { 0%, 20% { transform: rotate(0); } 60%, 100% { transform: rotate(90deg); } }
+@media (prefers-reduced-motion: reduce) { .rotate-hint { transition: none; } .rotate-hint-icon { animation: none; } }
