@@ -267,7 +267,7 @@ a { color: inherit; }
 
 /* roster */
 .roster { max-width: 100%; min-width: 0; }
-.roster-scroll { --pop-room: 64px; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: calc(var(--space-5) + var(--pop-room)) var(--space-2) var(--space-5); margin-top: calc(var(--pop-room) * -1); }
+.roster-scroll { --pop-room: 64px; pointer-events: auto; touch-action: pan-x; -webkit-overflow-scrolling: touch; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: calc(var(--space-5) + var(--pop-room)) var(--space-2) var(--space-5); margin-top: calc(var(--pop-room) * -1); }
 .roster-scroll::-webkit-scrollbar { display: none; }
 /* where the whole roster fits (no sideways scroll), the same trick sideways, so the end tiles'
    heads and floor glow have room inside the scroller; narrower, the scroller keeps its old edges */
