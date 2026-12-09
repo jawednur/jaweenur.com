@@ -163,7 +163,8 @@ var SCENE_SCRIPTS = {
   'homelab': 'js/scenes/serverroom.js',
   'flipper': 'js/scenes/listening.js',
   'renoscan': 'js/scenes/reno.js',
-  'toastique': 'js/scenes/stockroom.js'
+  'toastique': 'js/scenes/stockroom.js',
+  'community': 'js/scenes/noticeboard.js'
 };
 var sceneRequested = {};
 function loadSceneFor(skin) {
@@ -432,6 +433,30 @@ class App extends View {
           { key: 'Q', name: 'Guided tour', text: 'A step-by-step walkthrough of Blackboard.' },
           { key: 'E', name: 'Bulk users', text: 'Processes a whole term’s user list at once.' },
           { key: 'F', name: 'Built for faculty', text: 'Made for faculty who are new to Blackboard.' }
+        ]
+      },
+      {
+        id: 'community', callsign: 'Neighbor', role: 'build', portrait: 'assets/portraits/community.webp', mono: 'CR', title: 'Community Resources App', railTitle: 'Community Resources', year: '2026',
+        move: 'Find the help',
+        outfit: 'Plum beanie + caterpillar bib',
+        blurb: 'I helped build this app with Ky Bollinger: a free directory that finds food, housing, health and legal help near you. You pick what you need and get places to go, plus things neighbours are giving away. It runs as a Next.js website and an Expo phone app on one Supabase backend.',
+        built: 'Next.js, Expo (React Native), TypeScript, Supabase, PostgreSQL',
+        code: 'https://github.com/kybollinger/Community-Resources-App', codeLabel: 'View the code on GitHub',
+        shot: '', pixel: false, shotAlt: '',
+        gallery: [
+          { src: 'assets/mockups/Community_1_Overview.jpg', caption: 'Community Resources: the home feed, the Need sheet and an event page' },
+          { src: 'assets/mockups/Community_2_Onboarding.jpg', caption: 'Community Resources: a short, optional setup that needs no account' },
+          { src: 'assets/mockups/Community_3_Browse.jpg', caption: 'Community Resources: resources and organizations, sorted by distance' },
+          { src: 'assets/mockups/Community_4_Needs.jpg', caption: 'Community Resources: pick a need and get places and neighbour posts' },
+          { src: 'assets/mockups/Community_5_Nearby.jpg', caption: 'Community Resources: search by ZIP, then see an organization\u2019s page' },
+          { src: 'assets/mockups/Community_6_Detail.jpg', caption: 'Community Resources: what it is, who can come, and how to get it' },
+          { src: 'assets/mockups/Community_7_Market.jpg', caption: 'Community Resources: the neighbour market, with free and cheap things nearby' },
+          { src: 'assets/mockups/Community_8_Neighbours.jpg', caption: 'Community Resources: neighbour events, the market and the feed side by side' }
+        ],
+        abilities: [
+          { key: 'Q', name: 'Say what you need', text: 'One tap on Food, Housing or Health searches resources and neighbour posts together.' },
+          { key: 'E', name: 'Closest first', text: 'Everything sorts by distance from a saved ZIP, and nothing is hidden if it has no map pin.' },
+          { key: 'F', name: 'Readable by design', text: 'A painted-paper look with the four category colours, checked for contrast on every screen.' }
         ]
       },
       {
