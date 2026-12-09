@@ -402,7 +402,9 @@ class App extends View {
         outfit: 'Signal dish + pink kicks',
         blurb: 'A feminist humor publication’s website and the CMS behind it. The site is React and Express on Railway, fed from Airtable; PISCOC publishes its articles and runs the team across Discord, Airtable, Instagram and an image host.',
         built: 'React, Express, Airtable, PostgreSQL, Railway',
-        code: 'https://github.com/pinkytoedev/PISCOC1',
+        site: 'https://www.pinkytoepaper.com', siteLabel: 'Visit The Pinky Toe',
+        code: 'https://github.com/pinkytoedev/PinkyToeWebsite', codeLabel: 'Website code on GitHub',
+        code2: 'https://github.com/pinkytoedev/PISCOC1', code2Label: 'PISCOC code on GitHub',
         shot: 'assets/shots/pinkytoe-wordmark.png', shotBg: 'assets/shots/pinkytoe-bg.jpg', shotKind: 'mark', pixel: false,
         gallery: [
           { src: 'assets/mockups/PinkyToe_1_Home.jpg', caption: 'The Pinky Toe: the home page, with the hand-drawn brand and story cards' },
@@ -850,6 +852,12 @@ class App extends View {
       code: raw.code || '',
       hasCode: !!raw.code,
       codeLabel: raw.codeLabel || 'View the code on GitHub',
+      code2: raw.code2 || '',
+      hasCode2: !!raw.code2,
+      code2Label: raw.code2Label || 'View the code on GitHub',
+      site: raw.site || '',
+      hasSite: !!raw.site,
+      siteLabel: raw.siteLabel || 'Visit the site',
       galCount: gal.length ? (gi + 1) + ' / ' + gal.length : '',
       zoomLabel: 'Open mockup ' + (gi + 1) + ' full screen',
       pending: raw.pending || ''
